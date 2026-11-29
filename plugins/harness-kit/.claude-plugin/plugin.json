@@ -1,7 +1,7 @@
 {
   "name": "harness-kit",
-  "version": "0.6.2",
-  "description": "Set up a Claude Code harness in a repo (CLAUDE.md, check.sh, safe permissions), agree what done means before a change (task contract), and verify the work before it is called done. Astro, WordPress plugins and monorepos.",
+  "version": "0.7.0",
+  "description": "Set up a Claude Code harness in a repo (CLAUDE.md, check.sh, safe permissions), agree what done means before a change (task contract), and verify the work before it is called done. Astro, WordPress plugins, Tauri 2 + Vue apps and monorepos.",
   "author": {
     "name": "Alessandro Giuzio"
   },

@@ -50,7 +50,8 @@ Supported stacks:
 |---|---|---|
 | Astro + Tailwind v4 (v3 handled) | `references/astro.md` | `astro check`, Prettier, `npm run build` (quiet unless it fails) |
 | WordPress plugin, at the root or in a subfolder | `references/wordpress-plugin.md` | `php -l`, phpcs with WordPress Coding Standards |
-| Monorepos with any of the above | (SKILL.md) | One block per part, each run from its folder |
+| Tauri 2 + Vue 3 app, usually in a pnpm monorepo | `references/tauri-vue.md` | `pnpm -r typecheck`, per-package test and build filters, `cargo check` (skipped when cargo is missing) |
+| Monorepos with any of the above | (SKILL.md) | One block per part, each run from its folder; in a pnpm workspace, root-level `pnpm -r` / `--filter` lines |
 | Parts without a reference (Vue package, PHP library) | (SKILL.md) | Only the test and build scripts they already have |
 
 Planned: WordPress site, Vue 3 + TypeScript, Laravel.
@@ -158,6 +159,7 @@ Limits: it reads the command text, so it's a strong guardrail, not a sandbox. `g
 
 ## Changelog
 
+- 0.7.0: New stack: Tauri 2 + Vue 3, usually in a pnpm monorepo (`references/tauri-vue.md`). Detection by `src-tauri/tauri.conf.json` or `@tauri-apps/cli`; Tauri hard rules (identifier, macOSPrivateApi, capabilities, gen/ and project.yml); a gate with pnpm filters and a guarded `cargo check`; ask rules for `tauri ios/android init` and `xcrun devicectl`; report checks for cargo, pnpm 11 `allowBuilds` and a stray parent `.pnp.cjs`. pnpm workspaces run gate checks from the root. Built from the app-hub repo.
 - 0.6.2: task-contract adds a Branch line and, on the default branch, creates the proposed branch after your ok. handoff no longer tells the next session to rerun a verifier that ran in another chat. harness-setup proposes `STATE.md` for `.gitignore`, and the Astro gate builds quietly (log shown only on failure). From the CoffeeSoul test run.
 - 0.6.1: Shorter skill descriptions (they're always in context). Rules in harness-setup rewritten as the behaviour wanted. Guidance from Matt Pocock's writing-for-agents (MIT).
 - 0.6.0: New `/handoff` skill: writes `STATE.md` (goal, state, decisions, risks, next action, suggested skills, references) for the next session. Adapted from Matt Pocock's `handoff` (MIT).

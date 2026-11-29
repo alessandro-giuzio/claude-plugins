@@ -10,8 +10,8 @@
     {
       "name": "harness-kit",
       "source": "./plugins/harness-kit",
-      "description": "Harness setup (CLAUDE.md, check.sh, permissions), task contracts and a verifier agent. Astro, WordPress plugins, monorepos.",
-      "version": "0.6.2"
+      "description": "Harness setup (CLAUDE.md, check.sh, permissions), task contracts and a verifier agent. Astro, WordPress plugins, Tauri 2 + Vue apps, monorepos.",
+      "version": "0.7.0"
     },
     {
       "name": "web-seo",

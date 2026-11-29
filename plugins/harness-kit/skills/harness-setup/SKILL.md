@@ -3,10 +3,10 @@ name: harness-setup
 description: >
   Set up or audit a Claude Code harness in a repo: CLAUDE.md, check.sh and
   .claude/settings.json matched to its stack (Astro, WordPress plugins,
-  monorepos). Use when asked to set up the harness, add CLAUDE.md and
-  check.sh, or prepare a repo for Claude Code.
+  Tauri 2 + Vue apps, monorepos). Use when asked to set up the harness, add
+  CLAUDE.md and check.sh, or prepare a repo for Claude Code.
 metadata:
-  version: "0.6.2"
+  version: "0.7.0"
 ---
 
 # Harness setup
@@ -23,8 +23,9 @@ Install three files at the root of the current repo so that every Claude Code se
 2. Find the parts of the repo. A repo is a single project or a monorepo with several parts in subfolders. Look at the root and one or two levels down (for example `plugins/*`, `packages/*`, `apps/*`, `wp-content/plugins/*`):
    - **Astro**: `astro` in a `package.json`, or an `astro.config.*` file. Reference: `references/astro.md`.
    - **WordPress plugin**: a PHP file whose header contains `Plugin Name:`. Reference: `references/wordpress-plugin.md`.
+   - **Tauri 2 + Vue app**: a `src-tauri/tauri.conf.json`, or `@tauri-apps/cli` in a `package.json`. Reference: `references/tauri-vue.md`.
    - **Other parts** (a Vue package, a plain PHP library, anything without a reference): note the folder and the test or build scripts its `package.json` or `composer.json` already defines.
-3. If no part is Astro or a WordPress plugin, stop. Say which stacks are supported and which were found. Do not improvise templates for another stack.
+3. If no part is Astro, a WordPress plugin or a Tauri app, stop. Say which stacks are supported and which were found. Do not improvise templates for another stack.
 4. Run `git status`. If the tree is dirty, ask the user to commit or stash first.
 5. Run `git branch --show-current`.
    - On `main` or `master` with existing history: suggest a branch, `git switch -c add-claude-harness`, and wait for the answer.
@@ -38,6 +39,7 @@ Read the reference for every supported part found. Then check what this repo rea
 - Folders inside each part that the reference mentions, and which of them exist.
 - Deploy targets: `netlify.toml` (Netlify), `wrangler.jsonc` or `wrangler.toml` (Cloudflare), a `Dockerfile` (Coolify or Docker). A repo can have more than one; record every target found.
 - Existing harness files: `CLAUDE.md`, `check.sh`, `.claude/settings.json`, `.claude/settings.local.json`
+- In a pnpm workspace (`pnpm-workspace.yaml` at the root): the workspace file and the root `packageManager` field.
 - `.gitignore`: whether it ignores every env file (`.env` and `.env.*`, except a committed `.env.example`), plus the stack-specific lines in each reference.
 
 ## 3. Write CLAUDE.md
@@ -52,6 +54,7 @@ Read the reference for every supported part found. Then check what this repo rea
 
 - If `check.sh` already exists, do not edit it, not even a comment. Run it, report whether it passes, and propose any change as a diff for the user to approve.
 - Otherwise, start from the gate in each reference. In a monorepo, run each part's checks from its own folder in a subshell, for example `(cd packages/core && ./vendor/bin/pest)`, one block per part, with a comment naming the part.
+- In a pnpm workspace, run the checks from the root with `pnpm -r <script>` and `pnpm --filter <package name> <script>` instead of subshells. `references/tauri-vue.md` shows the form.
 - For parts without a reference, use only the test and build scripts that part already defines (for example `npm test`, `npm run build`, `composer test`). Never invent one.
 - Run each gate command by hand first. Put only the commands that pass into `check.sh`.
 - Keep trial runs away from private files. Before running a command that scans the whole tree (such as `npx prettier --check .`), make sure it cannot read `.env*`, `.dev.vars` or `.claude/settings.local.json`: pass explicit paths, or check that an ignore file excludes them. If a command's output names one of those files anyway, do not open it, and say so in the report.
@@ -86,7 +89,7 @@ Read the reference for every supported part found. Then check what this repo rea
 
 Do not commit. End with a short report:
 
-- First line: `harness-setup 0.6.2`, so the user can see which version ran
+- First line: `harness-setup 0.7.0`, so the user can see which version ran
 - The branch the files were written to
 - The parts found (folder and stack) and the deploy targets detected
 - The three files, and for each one: created, merged, or unchanged with proposed changes

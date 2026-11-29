@@ -6,7 +6,7 @@ description: >
   refactoring anything bigger than a one-line edit, or when asked for a task
   contract or done-when.
 metadata:
-  version: "0.6.2"
+  version: "0.7.0"
 ---
 
 # Task contract

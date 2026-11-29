@@ -6,7 +6,7 @@ description: >
 disable-model-invocation: true
 argument-hint: "What will the next session focus on?"
 metadata:
-  version: "0.6.2"
+  version: "0.7.0"
 ---
 
 # Handoff
