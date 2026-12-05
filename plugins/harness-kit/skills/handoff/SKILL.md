@@ -6,7 +6,7 @@ description: >
 disable-model-invocation: true
 argument-hint: "What will the next session focus on?"
 metadata:
-  version: "0.6.2"
+  version: "0.6.3"
 ---
 
 # Handoff
@@ -38,6 +38,7 @@ Done: <short list, each pointing to its commit or file>
 
 ## Decisions
 - <decision>. <reason>.
+- Tried and dropped: <approach>. <why it failed>.
 
 ## Open risks
 - <what is untested, uncertain or fragile>
@@ -54,6 +55,7 @@ Done: <short list, each pointing to its commit or file>
 
 Rules for the content:
 
+- Store only what the next session can't look up again. Before each line, ask whether git, the repo, the contract or a link already holds it; if so, point to it. What only this conversation knows goes in full: reasons behind decisions, approaches that failed and why, preferences the user stated in chat.
 - Decisions keep their reason, so the next session doesn't reopen them. Carry over decisions from an existing `STATE.md` that still hold; drop ones that were reversed and say so.
 - "Next action" is concrete enough to run without rereading the conversation.
 - Suggested skills name real skills available in this setup (for example `task-contract`, the `verifier` agent, `web-seo:seo-checklist`, `wp-security-reviewer`).

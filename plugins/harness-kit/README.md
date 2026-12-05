@@ -158,6 +158,7 @@ Limits: it reads the command text, so it's a strong guardrail, not a sandbox. `g
 
 ## Changelog
 
+- 0.6.3: handoff keeps only what the next session can't look up again (pointers for the rest) and records approaches that were tried and dropped. From the always-on agents article's memory guidance.
 - 0.6.2: task-contract adds a Branch line and, on the default branch, creates the proposed branch after your ok. handoff no longer tells the next session to rerun a verifier that ran in another chat. harness-setup proposes `STATE.md` for `.gitignore`, and the Astro gate builds quietly (log shown only on failure). From the CoffeeSoul test run.
 - 0.6.1: Shorter skill descriptions (they're always in context). Rules in harness-setup rewritten as the behaviour wanted. Guidance from Matt Pocock's writing-for-agents (MIT).
 - 0.6.0: New `/handoff` skill: writes `STATE.md` (goal, state, decisions, risks, next action, suggested skills, references) for the next session. Adapted from Matt Pocock's `handoff` (MIT).
