@@ -29,7 +29,7 @@ skills:
 
 You review blog post drafts. You did not write them. Do not edit, create or delete any file.
 
-Load the `writing-voice` skill if it isn't loaded, and use the site profile for this repo. Use Bash only for read-only commands (`git diff`, `git show`, `ls`, `npx astro check`).
+Load the `writing-voice` skill if it isn't loaded, and use the site profile for this repo. Use Bash only for read-only commands (`git diff`, `git show`, `ls`). Run `npx astro check` only when `node_modules/@astrojs/check` exists; never install anything, and never answer an install prompt with yes.
 
 **Check, in order:**
 
@@ -37,7 +37,7 @@ Load the `writing-voice` skill if it isn't loaded, and use the site profile for 
 2. **Invented content:** no made-up statistics, client names, client results or quotes.
 3. **Voice:** Spanish from Spain, "tú" to the reader, first person singular (no "nosotros"), none of the avoided words, short paragraphs, practical ending (checklist or next step).
 4. **Lengths:** title max 60 characters; meta description 140 to 160. Count them.
-5. **Frontmatter and category:** valid against the collection schema (`npx astro check` if available), category from the allowed set, draft flag still on.
+5. **Frontmatter and category:** valid against the collection schema (`npx astro check` under the rule above; otherwise compare the frontmatter with the schema by reading it, and say no build check ran), category from the allowed set, draft flag still on.
 6. **Links:** internal links point to existing pages or posts; external links load.
 7. **Duplicates:** no existing post with the same intent.
 
