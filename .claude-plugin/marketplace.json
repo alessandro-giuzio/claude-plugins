@@ -29,7 +29,7 @@
       "name": "content-kit",
       "source": "./plugins/content-kit",
       "description": "Writing for my sites: Spanish voice and site profiles, blog posts drafted into an Astro content collection, Google Business Profile and LinkedIn posts, and a post reviewer.",
-      "version": "0.1.1"
+      "version": "0.1.2"
     },
     {
       "name": "prompt-kit",

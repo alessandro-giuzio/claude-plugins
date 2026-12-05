@@ -18,5 +18,6 @@ Common patterns: a `draft: true` field filtered out in `getCollection('blog', ({
 
 ## Checks
 
-- `npx astro check` and `npm run build` validate frontmatter against the schema.
+- `npx astro check` and `npm run build` validate frontmatter against the schema. Both need `node_modules`; if it's missing, don't install anything: check by hand and report that no build check ran.
+- Optional flags (`aiAssisted`, `featured` and the like) don't fail the build when left out, so they're easy to miss: copy them from a recent post.
 - Internal links: confirm `src/pages/<path>.astro` or a collection entry exists for each link; mind the site's trailing-slash convention.

@@ -6,7 +6,7 @@ description: >
   post, or when an idea from the Monday content brief is pasted.
 argument-hint: "The idea from the content brief, or a topic"
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # Blog post
@@ -22,6 +22,7 @@ Load the `writing-voice` skill first and use the site profile for this repo.
 - All existing posts' titles, slugs and descriptions, to check the topic isn't covered. If it is, stop and suggest updating that post instead.
 - Pages that exist (`src/pages`), for internal links.
 - Details: `references/astro-collections.md`.
+- When the idea comes from a brief, check its title, meta description and angle against the voice's fact rules. Rewrite anything that promises invented clients, examples, numbers or results, and say what you changed in the plan.
 
 ## 2. Plan and wait for approval
 
@@ -34,6 +35,7 @@ Show the plan:
 - Internal links: 1 to 3 existing URLs.
 - Sources: the URLs behind every news fact.
 - Meta description: 140 to 160 characters (state the count).
+- Frontmatter flags: the draft field, plus any optional flags the schema adds (an AI-assisted or featured flag, for example), set the way recent posts set them.
 
 Don't write the post until the user approves or edits the plan.
 
@@ -41,14 +43,15 @@ Don't write the post until the user approves or edits the plan.
 
 1. Check the branch: on `main` or `master`, suggest `post/<slug>` and wait for the answer.
 2. Create a new file in the collection folder, named by the slug. If the slug is taken, pick another and say so.
-3. Frontmatter exactly as the schema requires. Set the draft field to true if the schema has one; if it doesn't, ask how drafts are kept out of the live site before writing.
+3. Frontmatter exactly as the schema requires, including the optional flags from the plan. Set the draft field to true if the schema has one; if it doesn't, ask how drafts are kept out of the live site before writing.
 4. Body in my voice: short paragraphs, the planned headings, source links on every fact, no invented numbers or quotes, a local angle where the profile asks for it, the closing checklist.
 5. Images: put a clearly marked placeholder path in the schema's image field, and suggest what the image should show, with alt text. The user adds the real image.
 6. If the site has the `web-seo` plugin, apply its `seo-checklist`, and use `schema-generator` only if the site already adds schema to posts.
 
 ## 4. Check
 
-- Run `./check.sh` if it exists (an Astro build validates the frontmatter against the schema); otherwise `npx astro check` if installed.
+- Run `./check.sh` if it exists (an Astro build validates the frontmatter against the schema). Otherwise run `npx astro check` or `npm run build`, but only when `node_modules` exists. Never install packages to run a check.
+- If no check can run, say so in the report and validate the frontmatter by hand: every required field present, image paths exist, enum and category values allowed.
 - Recount title and meta description. Count words.
 - Confirm every internal link points to an existing page or post.
 

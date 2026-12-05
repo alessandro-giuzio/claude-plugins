@@ -43,5 +43,6 @@ Read-only check of a draft: every fact sourced and the source opened, nothing in
 
 ## Changelog
 
+- 0.1.2: `blog-post` checks a brief's title, meta and angle against the no-invented-facts rule before planning; the plan lists optional schema flags (e.g. `aiAssisted`, `featured`); checks never install packages and fall back to a by-hand frontmatter check when `node_modules` is missing. From the first real test (2026-12-05).
 - 0.1.1: `promote` is now manual-only (`/promote <url>`), so its description no longer sits in context. Shorter descriptions; `blog-post` takes the idea as an argument; rules rewritten as the behaviour wanted.
 - 0.1.0: First version. `writing-voice` (agencyga.es profile), `blog-post`, `promote`, `post-reviewer`.
